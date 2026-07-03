@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Detail - Makarios III FC</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+:root {
+            --navy-dark: #071426;
+            --navy-light: #12284C;
+            --blue-bright: #1D4ED8;
+            --accent-red: #DC2626;
+            --pure-black: #0A0A0A;
+            --card-bg: rgba(10, 10, 10, 0.6);
+            --text-white: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-glass: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: var(--navy-dark);
+        }
+
+        .site-bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .site-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(7, 20, 38, 0.85), rgba(10, 10, 10, 0.9));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .menu-toggle {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: var(--text-white);
+            transition: 0.3s;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-red);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 35px 8px 15px;
+            border-radius: 20px;
+            color: var(--text-white);
+            outline: none;
+            width: 220px;
+            font-size: 14px;
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-white);
+            cursor: pointer;
+        }
+
+        .detail-container {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 40px;
+            flex-grow: 1;
+            margin: 20px 0;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .main-article {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-red);
+        }
+
+        .article-header h1 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 15px;
+        }
+
+        .detail-meta span i {
+            color: var(--blue-bright);
+            margin-right: 6px;
+        }
+
+        .article-hero-img {
+            width: 100%;
+            height: 450px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid var(--blue-bright);
+            background-color: var(--navy-dark);
+        }
+
+        .article-hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .article-content p strong {
+            color: var(--text-white);
+            font-size: 18px;
+        }
+
+        .sidebar-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-widget {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--accent-red);
+            border-left: 3px solid var(--blue-bright);
+            padding-left: 10px;
+        }
+
+        .related-item {
+            display: block;
+            text-decoration: none;
+            color: var(--text-white);
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: color 0.3s;
+        }
+
+        .related-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .related-item:hover {
+            color: var(--blue-bright);
+        }
+
+        .related-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .related-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        .footer-bar {
+            text-align: center;
+            padding: 20px 0 10px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1024px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+            .article-hero-img {
+                height: 300px;
+            }
+            .article-header h1 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                padding: 15px 20px;
+            }
+            header {
+                position: relative;
+            }
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: -20px;
+                right: -20px;
+                background: var(--navy-light);
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                z-index: 10;
+                border-bottom: 1px solid var(--border-glass);
+            }
+            nav.active {
+                display: flex;
+            }
+            .search-container input {
+                width: 100%;
+            }
+            .detail-container {
+                padding: 20px 15px;
+                gap: 30px;
+                margin: 10px 0;
+            }
+            .detail-meta {
+                flex-wrap: wrap;
+                gap: 10px 15px;
+                font-size: 13px;
+            }
+            .article-hero-img {
+                height: 220px;
+            }
+            .article-content {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="site-bg-image" alt="Stadium Backdrop">
+    <div class="site-bg-overlay"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="fixtures.html">Fixtures</a>
+                    <a href="club-news.html" class="active">Club News</a>
+                </nav>
+            </div>
+            <div class="search-container">
+                <form id="searchForm">
+                    <input type="text" placeholder="Search..." id="searchInput" aria-label="Search">
+                    <button type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </header>
+
+        <main class="detail-container">
+            <article class="main-article">
+                <a href="club-news.html" class="back-link"><i class="bi bi-arrow-left"></i> Back To News</a>
+                
+                <div class="article-header">
+                    <h1>Makarios III FC Unveils Advanced Tactical Training Complex in Nairobi</h1>
+                    <div class="detail-meta">
+                        <span><i class="bi bi-calendar3"></i> July 03, 2026</span>
+                        <span><i class="bi bi-person-fill"></i> Media Team</span>
+                        <span><i class="bi bi-tag-fill"></i> Infrastructure</span>
+                    </div>
+                </div>
+
+                <div class="article-hero-img">
+                    <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=800" alt="Training Pitch Facility">
+                </div>
+
+                <div class="article-content">
+                    <p><strong>NAIROBI, KENYA</strong> — In a historic milestone for Kenyan football, the executive management panel of Makarios III FC has officially commissioned its modern sporting complex located within the perimeter extensions of Nairobi. This setup is strategically designed to elevate youth and senior athletic processing vectors.</p>
+                    <p>The system incorporates next-generation turf layouts designed to meet stringent global standards, ensuring players execute tactical drilling maneuvers under optimized traction controls. High-performance recovery units, video tracking analysis architectures, and custom resistance units have been built into the facility grid matrix.</p>
+                    <p>“This establishment establishes our foundational roadmap toward absolute competitive sustainability,” stated the Head of Football Operations. “We are not just engineering physical structures; we are building a development assembly line capable of matching elite clubs globally.”</p>
+                </div>
+            </article>
+
+            <aside class="sidebar-panel">
+                <div class="sidebar-widget">
+                    <h2 class="widget-title">Latest Stream</h2>
+                    
+                    <a href="#" class="related-item">
+                        <span class="related-date">Jul 01, 2026</span>
+                        <span class="related-title">Injury Update: Captain Cleared for Match Selection Matrix</span>
+                    </a>
+
+                    <a href="#" class="related-item">
+                        <span class="related-date">Jun 28, 2026</span>
+                        <span class="related-title">Tactical Review: Analysis of Pre-Season Clean Sheets</span>
+                    </a>
+
+                    <a href="#" class="related-item">
+                        <span class="related-date">Jun 25, 2026</span>
+                        <span class="related-title">Youth Academy Registration Open Window Announced</span>
+                    </a>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="footer-bar">
+            &copy; 2026 Makarios III FC. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const navMenu = document.getElementById('navMenu');
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuBtn.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

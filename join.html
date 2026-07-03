@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Club - Makarios III FC</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+:root {
+            --navy-dark: #071426;
+            --navy-light: #12284C;
+            --blue-bright: #1D4ED8;
+            --accent-red: #DC2626;
+            --pure-black: #0A0A0A;
+            --card-bg: rgba(10, 10, 10, 0.6);
+            --text-white: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-glass: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: var(--navy-dark);
+        }
+
+        .site-bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .site-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(7, 20, 38, 0.85), rgba(10, 10, 10, 0.9));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .menu-toggle {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: var(--text-white);
+            transition: 0.3s;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-red);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 35px 8px 15px;
+            border-radius: 20px;
+            color: var(--text-white);
+            outline: none;
+            width: 220px;
+            font-size: 14px;
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-white);
+            cursor: pointer;
+        }
+
+        /* Glassmorphism Main Grid Layout */
+        .portal-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            flex-grow: 1;
+            margin: 20px 0;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Left Side: Dynamic Registration Panel */
+        .form-panel {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .panel-header h2 {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--accent-red);
+            padding-left: 12px;
+            margin-bottom: 5px;
+        }
+
+        .panel-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .type-option {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .type-option i {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .type-option span {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-option.active {
+            border-color: var(--blue-bright);
+            background: rgba(29, 78, 216, 0.15);
+        }
+
+        .type-option.active i {
+            color: var(--blue-bright);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 12px;
+            color: var(--text-white);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: var(--blue-bright);
+        }
+
+        .btn-submit {
+            background: var(--accent-red);
+            color: var(--text-white);
+            border: none;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #b91c1c;
+        }
+
+        /* Right Side: Interactive Filtered Gallery Panel */
+        .gallery-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gallery-nav {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 15px;
+        }
+
+        .gallery-tab {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-tab:hover, .gallery-tab.active {
+            color: var(--text-white);
+            background: var(--blue-bright);
+            border-color: var(--blue-bright);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 520px;
+            padding-right: 5px;
+        }
+
+        .gallery-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+        .gallery-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .gallery-grid::-webkit-scrollbar-thumb {
+            background: var(--blue-bright);
+            border-radius: 3px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 160px;
+            background: var(--navy-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: block;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-bar {
+            text-align: center;
+            padding: 20px 0 10px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1024px) {
+            .portal-container {
+                grid-template-columns: 1fr;
+                padding: 25px;
+                gap: 40px;
+            }
+            .gallery-grid {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                padding: 15px 20px;
+            }
+            header {
+                position: relative;
+            }
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: -20px;
+                right: -20px;
+                background: var(--navy-light);
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                z-index: 10;
+                border-bottom: 1px solid var(--border-glass);
+            }
+            nav.active {
+                display: flex;
+            }
+            .search-container input {
+                width: 100%;
+            }
+            .portal-container {
+                padding: 20px 15px;
+                gap: 25px;
+                margin: 10px 0;
+            }
+            .form-panel {
+                padding: 20px 15px;
+                gap: 20px;
+            }
+            .panel-header h2 {
+                font-size: 20px;
+            }
+            .gallery-nav {
+                overflow-x: auto;
+                padding-bottom: 10px;
+                gap: 8px;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+            .gallery-nav::-webkit-scrollbar {
+                display: none;
+            }
+            .gallery-tab {
+                padding: 6px 14px;
+                font-size: 11px;
+            }
+            .gallery-grid {
+                max-height: none;
+                padding-right: 0;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .type-selector {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="site-bg-image" alt="Stadium Backdrop">
+    <div class="site-bg-overlay"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="fixtures.html">Fixtures</a>
+                    <a href="club-news.html">Club News</a>
+                    <a href="join.html" class="active">Join Club</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="portal-container">
+            
+            <section class="form-panel">
+                <div class="panel-header">
+                    <h2>Club Registry</h2>
+                    <p>Select enrollment profile to establish institutional relations.</p>
+                </div>
+
+                <form id="registryForm" class="input-group" style="gap: 20px;">
+                    <div class="type-selector">
+                        <div class="type-option active" data-type="member">
+                            <i class="bi bi-person-badge"></i>
+                            <span>Team Member</span>
+                        </div>
+                        <div class="type-option" data-type="sponsor">
+                            <i class="bi bi-award"></i>
+                            <span>Sponsor</span>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="registrationType" value="member">
+
+                    <div class="input-group">
+                        <label for="fullName">Full Name / Entity Title</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="emailAddress">Email Address</label>
+                        <input type="email" id="emailAddress" required>
+                    </div>
+
+                    <div class="input-group" id="dynamicSelectGroup">
+                        <label for="roleObjective" id="selectLabel">Desired Designation</label>
+                        <select id="roleObjective">
+                            <option value="player">First Team / Academy Player</option>
+                            <option value="staff">Technical Bench / Coach</option>
+                            <option value="medical">Medical / Physiotherapy</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="statementText">Statement of Intent</label>
+                        <textarea id="statementText" rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submit Application</button>
+                </form>
+            </section>
+
+            <section class="gallery-panel">
+                <div class="gallery-nav">
+                    <button class="gallery-tab active" data-filter="all">All Media</button>
+                    <button class="gallery-tab" data-filter="matches">Match Action</button>
+                    <button class="gallery-tab" data-filter="training">Training</button>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item" data-category="matches">
+                        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=500" alt="Match 1">
+                        <div class="gallery-overlay">FKF League Opener</div>
+                    </div>
+                    <div class="gallery-item" data-category="training">
+                        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=500" alt="Training 1">
+                        <div class="gallery-overlay">Tactical Drills</div>
+                    </div>
+                    <div class="gallery-item" data-category="matches">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=500" alt="Match 2">
+                        <div class="gallery-overlay">Stadia Lights Matrix</div>
+                    </div>
+                    <div class="gallery-item" data-category="training">
+                        <img src="https://images.unsplash.com/photo-1526232759583-d6f446f259b4?q=80&w=500" alt="Training 2">
+                        <div class="gallery-overlay">Conditioning Block</div>
+                    </div>
+                    <div class="gallery-item" data-category="matches">
+                        <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=500" alt="Match 3">
+                        <div class="gallery-overlay">Goal Celebration</div>
+                    </div>
+                    <div class="gallery-item" data-category="training">
+                        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=500" alt="Training 3">
+                        <div class="gallery-overlay">Academy Trials</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer-bar">
+            &copy; 2026 Makarios III FC. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const navMenu = document.getElementById('navMenu');
+            const typeOptions = document.querySelectorAll('.type-option');
+            const regTypeInput = document.getElementById('registrationType');
+            const selectLabel = document.getElementById('selectLabel');
+            const roleObjective = document.getElementById('roleObjective');
+            const registryForm = document.getElementById('registryForm');
+            const galleryTabs = document.querySelectorAll('.gallery-tab');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuBtn.classList.toggle('open');
+            });
+
+            typeOptions.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    typeOptions.forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    
+                    const selectedType = opt.getAttribute('data-type');
+                    regTypeInput.value = selectedType;
+
+                    roleObjective.innerHTML = '';
+                    if (selectedType === 'member') {
+                        selectLabel.textContent = 'Desired Designation';
+                        roleObjective.innerHTML = `
+                            <option value="player">First Team / Academy Player</option>
+                            <option value="staff">Technical Bench / Coach</option>
+                            <option value="medical">Medical / Physiotherapy</option>
+                        `;
+                    } else {
+                        selectLabel.textContent = 'Sponsorship Tier';
+                        roleObjective.innerHTML = `
+                            <option value="kit">Official Kit / Front of Shirt</option>
+                            <option value="stadium">Stadium / Perimeter Advertising</option>
+                            <option value="patron">Club Patron / Investor</option>
+                        `;
+                    }
+                });
+            });
+
+            galleryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    galleryTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const filter = tab.getAttribute('data-filter');
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            registryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                console.log(`Processing registry submission node. Profile: ${regTypeInput.value}`);
+            });
+        });
+    </script>
+</body>
+</html>

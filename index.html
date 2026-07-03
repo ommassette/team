@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makarios III FC</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+:root {
+            --navy-dark: #071426;
+            --navy-light: #12284C;
+            --blue-bright: #12284C;
+            --accent-red: #DC2626;
+            --pure-black: #0A0A0A;
+            --card-bg: rgba(10, 10, 10, 0.6);
+            --text-white: #FFFFFF;
+            --text-muted: #94A3B8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: var(--navy-dark);
+        }
+
+        /* HTML-Driven Background Setup (No CSS URLs) */
+        .site-bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .site-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(7, 20, 38, 0.85), rgba(10, 10, 10, 0.9));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .menu-toggle {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: var(--text-white);
+            transition: 0.3s;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-red);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 35px 8px 15px;
+            border-radius: 20px;
+            color: var(--text-white);
+            outline: none;
+            width: 220px;
+            font-size: 14px;
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-white);
+            cursor: pointer;
+        }
+
+        /* Full Glassmorphic Hero Container blurs everything behind it */
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            align-items: center;
+            gap: 30px;
+            flex-grow: 1;
+            margin: 20px 0;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .brand-typography {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .vertical-text-wrap {
+            display: flex;
+            flex-direction: column;
+            line-height: 0.85;
+        }
+
+        .text-outline {
+            font-size: 95px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+            letter-spacing: 2px;
+        }
+
+        .text-solid {
+            font-size: 115px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            letter-spacing: 1px;
+        }
+
+        .center-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 410px;
+            border: 4px solid var(--blue-bright);
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            background-color: var(--navy-dark);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .club-description {
+            margin-top: 25px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .club-description .divider {
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-red);
+            margin: 0 auto 15px auto;
+        }
+
+        .club-description p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .right-display {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 350px;
+            position: relative;
+        }
+
+        .social-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--blue-bright);
+            border-color: var(--blue-bright);
+            transform: scale(1.05);
+        }
+
+        .next-game-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 12px;
+            width: 280px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: var(--text-white);
+        }
+
+        .card-title span {
+            color: var(--accent-red);
+        }
+
+        .match-details {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .match-time {
+            margin-top: 5px;
+            font-size: 18px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-white);
+            color: var(--text-white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-white);
+            color: var(--navy-dark);
+        }
+
+        .btn-solid {
+            border: 2px solid var(--accent-red);
+            background-color: var(--accent-red);
+            color: var(--text-white);
+        }
+
+        .btn-solid:hover {
+            background-color: transparent;
+            color: var(--accent-red);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 25px;
+            }
+            .brand-typography {
+                align-items: center;
+            }
+            .image-container {
+                height: 380px;
+            }
+            .right-display {
+                align-items: center;
+                min-height: auto;
+                gap: 30px;
+            }
+            .social-sidebar {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                padding: 15px 20px;
+            }
+            header {
+                position: relative;
+            }
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: -20px;
+                right: -20px;
+                background: var(--navy-light);
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                z-index: 10;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            }
+            nav.active {
+                display: flex;
+            }
+            .search-container input {
+                width: 100%;
+            }
+            .hero-container {
+                padding: 20px 15px;
+                gap: 25px;
+                margin: 10px 0;
+            }
+            .text-outline {
+                font-size: 48px;
+            }
+            .text-solid {
+                font-size: 58px;
+            }
+            .image-container {
+                height: 240px;
+            }
+            .club-description {
+                margin-top: 15px;
+            }
+            .club-description p {
+                font-size: 14px;
+            }
+            .next-game-card {
+                width: 100%;
+                max-width: 320px;
+                padding: 15px;
+            }
+            .match-details {
+                font-size: 16px;
+            }
+            .match-time {
+                font-size: 15px;
+            }
+            .cta-container {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+                padding: 10px 0;
+            }
+            .btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="site-bg-image" alt="Stadium Backdrop">
+    <div class="site-bg-overlay"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="navMenu">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="fixtures.html">Fixtures</a>
+                    <a href="club-news.html">Club News</a>
+                </nav>
+            </div>
+
+        </header>
+
+        <main class="hero-container">
+            
+            <div class="brand-typography">
+                <div class="vertical-text-wrap">
+                    <div class="text-outline">Makarios</div>
+                    <div class="text-outline">III</div>
+                    <div class="text-solid">FC</div>
+                </div>
+            </div>
+
+            <div class="center-display">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1570498839593-e565b39455fc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Zm9vdGJhbGx8ZW58MHx8MHx8fDA%3D" alt="Makarios III FC Player Match Action">
+                </div>
+                <div class="club-description">
+                    <div class="divider"></div>
+                    <p>Makarios III FC, Nairobi's Premier Football Club, inspiring a generation in Kenya through excellence, determination, and tactical integrity.</p>
+                </div>
+            </div>
+
+            <div class="right-display">
+                <div class="social-sidebar">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                </div>
+
+                <div class="next-game-card">
+                    <div class="card-title">
+                        <span><i class="bi bi-trophy-fill"></i></span> Next Game
+                    </div>
+                    <div class="match-details">
+                        Makarios III FC<br>vs. AFC Leopards
+                    </div>
+                    <div class="match-time">
+                        May, 25 16:00
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <div class="cta-container">
+            <a href="join.html" class="btn btn-outline" id="joinBtn">Join Club</a>
+            <a href="buyticket.html" class="btn btn-solid" id="ticketBtn">Match Tickets</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const navMenu = document.getElementById('navMenu');
+            const searchForm = document.getElementById('searchForm');
+            const searchInput = document.getElementById('searchInput');
+            const joinBtn = document.getElementById('joinBtn');
+            const ticketBtn = document.getElementById('ticketBtn');
+
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuBtn.classList.toggle('open');
+            });
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (query) {
+                    console.log(`Executing lookup vector for: ${query}`);
+                }
+            });
+
+            joinBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                console.log('Redirecting to club registration processing module.');
+            });
+
+            ticketBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                console.log('Initializing secure ticket purchasing interface workflow.');
+            });
+        });
+    </script>
+</body>
+</html>
